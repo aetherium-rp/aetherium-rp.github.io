@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aetherium: getting in</title>
+<!-- The launcher's emblem (launcher/window.xaml), drawn again in emblem.svg -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22night%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322385C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A0F1A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M50%2C3%20L97%2C50%20L50%2C97%20L3%2C50%20Z%22%20fill%3D%22url(%23night)%22%20stroke%3D%22%23D9B46A%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20fill%3D%22%23EEE9DB%22%20d%3D%22M21%2C66%20L41%2C37%20L49%2C48%20L61%2C29%20L79%2C66%20Z%22%2F%3E%3Cpath%20fill%3D%22%238E9BB0%22%20d%3D%22M61%2C29%20L79%2C66%20L57%2C66%20L65%2C51%20L56%2C43%20Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B46A%22%20d%3D%22M36%2C13%20L38.4%2C20.6%20L46%2C23%20L38.4%2C25.4%20L36%2C33%20L33.6%2C25.4%20L26%2C23%20L33.6%2C20.6%20Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* The launcher's colours (launcher/window.xaml): a night sky over snowy mountains, and gold */
+:root {
+  --night: #06090f;
+  --deep: #0a0f1a;
+  --dusk: #22385c;
+  --card: rgba(11, 16, 27, 0.9);
+  --edge: #2a3548;
+  --snow: #eee9db;
+  --ink: #cfc9ba;
+  --faded: #8e9bb0;
+  --gold: #d9b46a;
+  --gold-light: #ebcb86;
+  --gold-deep: #b38839;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 6vh 16px 26vh;
+  color: var(--ink);
+  font: 17px/1.65 system-ui, "Segoe UI", sans-serif;
+  /* front range, back range with snow, stars, sky; the mountains stay at the bottom of the window */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23080c15' d='M0 300V230L120 170 210 215 320 150 430 220 540 180 640 235 760 165 880 225 990 175 1100 215 1200 190V300Z'/%3E%3C/svg%3E") bottom / 100% 20vh no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23162238' d='M0 300V200L80 150 150 185 250 90 330 160 420 70 500 130 560 105 650 180 760 60 850 150 930 110 1010 170 1100 95 1200 160V300Z'/%3E%3Cpath fill='%238e9bb0' fill-opacity='.5' d='M229 110 250 90 271 112 259 106 249 116 240 106ZM398 91 420 70 442 87 431 85 421 95 410 86ZM737 82 760 60 784 83 771 79 760 90 749 80ZM1080 113 1100 95 1121 110 1110 108 1100 116 1090 107Z'/%3E%3C/svg%3E") bottom / 100% 32vh no-repeat,
+    radial-gradient(1px 1px at 30px 40px, #fffa, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 130px 95px, #fff7, transparent) 0 0 / 240px 240px,
+    radial-gradient(1.5px 1.5px at 205px 25px, #fffc, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 80px 170px, #fff6, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 185px 205px, #fff8, transparent) 0 0 / 240px 240px,
+    linear-gradient(var(--night), var(--deep) 40%, var(--dusk)) 0 0 / 100% 100%;
+  background-attachment: fixed;
+}
+
+header { text-align: center; margin-bottom: 28px; }
+header svg { width: 108px; height: 108px; filter: drop-shadow(0 0 18px rgba(217, 180, 106, 0.35)); }
+h1 {
+  margin: 10px 0 0;
+  color: var(--snow);
+  font: 400 44px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+header p { margin: 4px 0 0; color: var(--gold); letter-spacing: 0.12em; font-size: 15px; }
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 34px 40px 26px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+[hidden] { display: none !important; }
+
+label { display: block; margin-bottom: 6px; color: var(--faded); }
+#gate div { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--night);
+  color: var(--snow);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  font: inherit;
+}
+input:focus { border-color: var(--gold); outline: none; }
+button, .button {
+  padding: 10px 24px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  color: #1b1406;
+  border: 1px solid #f6e6b8;
+  border-radius: 3px;
+  box-shadow: 0 0 14px rgba(217, 180, 106, 0.3);
+  font: 600 17px system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { filter: brightness(1.1); }
+:focus-visible { outline: 2px solid var(--snow); outline-offset: 2px; }
+#said { min-height: 1.6em; margin: 10px 0 0; color: var(--faded); }
+
+p { margin: 0 0 18px; }
+h2 {
+  margin: 38px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--gold);
+  font: 400 23px/1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+h2::before { content: "\25C6"; margin-right: 10px; font-size: 14px; vertical-align: 3px; }
+.button { display: block; width: fit-content; margin: 12px 0 6px; }
+
+/* a numbered step: the number in a gold diamond, as the launcher marks its steps */
+.step { position: relative; padding-left: 50px; }
+.step::before {
+  content: attr(data-number);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  color: #1b1406;
+  font: 600 15px/34px Georgia, serif;
+  text-align: center;
+}
+
+ul { margin: 0 0 18px; padding: 0; list-style: none; }
+li { position: relative; margin-bottom: 8px; padding-left: 24px; }
+li::before { content: "\25C7"; position: absolute; left: 0; color: var(--gold); }
+kbd {
+  display: inline-block;
+  padding: 0 7px;
+  background: #111a2a;
+  border: 1px solid var(--edge);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  color: var(--snow);
+  font: 600 14px/1.6 system-ui, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  main { padding: 26px 20px 20px; }
+  h1 { font-size: 32px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22385C"/><stop offset="1" stop-color="#0A0F1A"/></linearGradient></defs><path d="M50,3 L97,50 L50,97 L3,50 Z" fill="url(#night)" stroke="#D9B46A" stroke-width="5"/><path fill="#EEE9DB" d="M21,66 L41,37 L49,48 L61,29 L79,66 Z"/><path fill="#8E9BB0" d="M61,29 L79,66 L57,66 L65,51 L56,43 Z"/><path fill="#D9B46A" d="M36,13 L38.4,20.6 L46,23 L38.4,25.4 L36,33 L33.6,25.4 L26,23 L33.6,20.6 Z"/></svg>
+  <h1>Aetherium</h1>
+  <p>A Skyrim roleplay server</p>
+</header>
+<main>
+  <form id="gate" onsubmit="openPage(event)">
+    <label for="password">Password</label>
+    <div>
+      <input id="password" type="password" autocomplete="current-password" autofocus required>
+      <button>Enter</button>
+    </div>
+    <p id="said" role="status"></p>
+  </form>
+  <section id="content" hidden></section>
+</main>
+<!-- client_setup.txt with the launcher's address in it, locked with the password (infra/setup-page/build.js) -->
+<script type="application/json" id="locked">{"iterations":600000,"salt":"cJHaMGyoWRY4j+zif9B3Tw==","iv":"xBI/gExRbO4cNVt/","data":"NaW7edaqnjf9mpbZtANbaIi1JD5XVL/gSUNmWNHkiUTuCkM+39MQfrSpX7xZZogqn78zwT5wxW+WNqwj+aBbZbTmR2P5xkwFrTlj4RIkMl+7bB5pK57/h2Z5owhEnivzhJM7JMOSeWvaroIPI3GuTLIACBg45D9MMwl4kT3zpxWpnp1HEhq7obhf2TVTGybWcaF9V426fr3gwQdLpEc9itcKvX1IT0RoT8jLKT0y68XHAyauRJwWE/JlS28kFv0Q70Zihcviu+Y7g67tyuJWVP90W+FTv0TsghKWYQ08RN+H8voby62XbskIeEZ8KmsVnEWVi7ZAxSNvCZlWRJOSorc+SrrAscOj7zaJeQnMhwMBbt19kNJ/jzU6z7+/hoFYE0jbnf5SmBEz+jerZt0I8jNeKoMHDs2QkP9OEhIrie8uBC/cthtrvRoJB/3fONWs5xtm79qTGgs9yMWtT2Xh3/4qV3wfG8vuq9k6NKZYWAiEYoaT0ozo/xUfDQurXBZO1ud4hjNQvFyIf1kws4HvMM0ca33Ug3k0M0oLQJZYWVQcjG7/mNQckIKLEJGfk46wFcosP4APFuR+KrtcQqDoB0Iq5EcJ2P48iGbFVCG7zn0vNQlZ/9uriJZleFYBEJM52kmzfy7vHI7iZ6YNRMSJctUp5N0F7V+KSol+3mMejCkkaX2IxW0mJYKOhynR20Jo8Zueeg0g3idOrcUVraG5TeM3yiK8ePW2tGJ1yQ05dEffxWdVBjs/OZ8WR4vrCUjIk7RQfZJ0tenLezJ9wrdtEx+FPzgXCirHLRZHcT+JoPP1qREQvJVkk4IpMAlaAORwn/+AUG/rB44lG4OG5bqYxtvOJF8wpX/1XzSMV7Hu0zvQycRxWMAIoxBc+r+M8NuL+OPcJzXgOc/6o9wF15DDKPHq8iqDiclnYEA5W0CWuAnGX9IkuS3Nwo51pvwdHq07+2Mvv2iYzky+CcqLUA33/9oo5sUEgLLSpTYzY8lbizsGVgOIVBkT7y+8BinSpN++ZuEXKNC7yTCkWdMxmkEVQM9sEuNLnD3eMCPt+tCQmnbCZyW+u8hBEHfzXsXbt3X63JxGqjsEJHr0UXMHQAfdqMRmX8tOPtP+R4x2jDjWQoIj4E2hORdjD0/Wq/TUpusgEBQNmasGh7ik6UuEn0AxHba5LTu+xHnx6LR43zdk/uJYCJgX8cHACpKRdPWUKdDihfEIFBevv7j0hbLNV5V8YOQOaACRRMU+q8dqdhDmcF4Fx3tZ2xfE4CTZ28D/zeSQ3XbwY1J8SP2oDvbfyM73SWJOYVHjWFefh7pHzi905ujr7a4gqUQC/sM8yEKyW7CAWEhZo6lqMixylgYHVuVFs4v9OOXBhfvI5klGgI9z8afvP3zV/DHu7J82ug+s/Cu50rztvgaSoOD186S6kQ/YU2w4f7wKG3+7vdqHtS36u3ZiakaLHNwCag2icVwphQMP/uq/GIpb+ga8T+zsB8/0CBQF/sgnlPXUdUHBVUXdu2QkQT8C6mmy61mlWsF0s7RUqi7Kpcxn2usuhDK3PL9VkGtmc+QfI6WGv+XQjW1IVy/xc3Xsn2j1JTy2mv36FeeukgJvqihCYJjY7E6XT4zoCaTHP5PlxaLYotYxo44DFM/ZyK1FsaEA2WQxGq5GuwXNU7um4/IMRSR2e4ke/xHAfJsKstBtjQO9xQv/KzqtrKEZjnNeH0z9X8jS7+HkQZChzBkFgnHOhBneiivhNI1sET8+RJ6BbDPF2Gt0AK4bEzkAWRLrz7tRxOGkiMF2pDaG7vSJQh9eZCfe3Bd/3G9etmzS5PJ/fGP9j5l9+RWZSZ+a8+KL3DshVN+627ilmaLbcCr4/HJVQN7qESvn3yj3A0bX42Hazqnq7adEdQ+keE6UYxlQGhhLcCkbEfezp536cYZlN9RnrSdY/ULHikhHoTuhz+aR4sBLisul/L46KHp6WIFqKXZrU0CQm5hWAMZqso39yEHLHUU1eZl7TB+ZI3Vx6NG2E/qKUKJ+3SIpIGz2M3bv1jtXC4JA4oV/FLM4IHWDfze/XtUaTbEwdTrZl4zncbPB7GFcHV9i0ksZ4fNxOmYpq45V3max0s++Z/e+kxwuYMnZdPMbG3/XC01OBx+/s+a5Tidu2rBMWZnrMraD0/vi/u3fM3vJiIG3JSEXVFUOWH6jDcVvM1ehhDCv3F62yvkoS670WG81we35WAKI8rfUOPmdLFtORO3fxfOF1XzXaK7OhziNsYtPWNeNfE7hD+NIKjRQiBWtnTgIf875SB1buK5EJqWEtyNY5wANUtepLajTtlma7R8FltQkdOZUnIiZy0XhJdsVtvTVnlyfuYWrqCwb4d/L7OlTuJxbi/4yteb2j1y908+zyuQ2H2CA36a4LV6uyVQsDjeAP3B7d7ei51rZ1I8A6pf9FUlFYoYzr49+b1ORJGswXb4W5StdoOTbUtaALRaw4IrWtG57HXDJAIgvY22I64Wgg0AqIkmAPnKUtvmgoZYa+h8ojQgpZwlqBHcuMroBZ0m8tMx1s3oqZeyyA+bPWujIEmCqdxymJyqoRZH6FeOUgMiCXEJHM8QCPzNTn5d2rWxs+3s/GXhPZNcO02hp4EM2b6yuDpSMXyUXhO3up+ZsT55KYpiqL4Js+UYjMerkSR8ZSbdtPk1h1nb2CclVj+wFJuo6MNV8QSUqQqVFKaPqx49tfLJ40sUn3KK4TCm6fHYOBzXGxYl063RpUOxIe5knNBx7uCtP0ypNMnSp6y/QA0vJsGryb73jzSwnWE+LN6W4Dqa3V8tYtQI3A8KPfuMwk00Blmhn9hK9JQyip/SQATCwkehFEv5V23VsLGuMX4I7WMIaBQEo5TqcJN4zryosZYflZGc+P6vEF0htXttpath+628Mdv8drbOzsKRVB2zGRW5lYmhK9IdOj2xg/6Piv0DPiVpjHDYWrTGx5gUHeFe3Yhh+6pUzr+9M+ovz23SgxKfu3Hgwp5dt+qsO/AgYjXHfWDEjoy+NepFKSaP9PvkoYPxKM5dlY+sRkNoIZ3/Z4NNEegiyTshilDa3BVOizB9ijkcdf6YIpAloQuAFixQWMubpCrsvP56IKi7yGz7ff+DuhPIFJKb6PFHlFbeXGJhE6hKOpfv3TyLoKaT6VUFsrmWITM6c+ITguJi7/iWRjGyU95FkgCnLoIvnlWu8mffv4SZZOB6V29G+IQa75VzydSOasn6XEBnIXUS2i+oJH1U7pmlMez8L2hWjItEshVQ3jWHNNLZxRHCVPLch1Pj5oZ3Q3W7vICUQynr5ZAgH07rXAY7995yIYzzG/5xLKRpOr3hUID1sDscQpqG54yHsIT4WKY3mPm43r/9pc8kGpB3TSJb5CnLb5aCMGDYe6wUF1viJXtsyixlwHbvAR2vurkCmIuCOP26TknON2+CarWSFPIguDskEFSHcXaO40/ReXVVxoPTinVPVJUecf/FveoLTK5n+1LVBm5BhBFgHi/BsCis9ClzQiKiG9sgKguOo74GHq3jGEAs4T+LBRmF1KMa4QSVu1LXHzj7iagrKYUntN+wwAO4aGc/LAjyyCD1DHOWobmVPAdKnNiO47VLhsVWTW8ljQMamD9CcugRMwX/MlKJUXpPrVV7Nd+DvwEkNDFqHgbUZhdrauIj57VunfpZu+mLJmXGYbCUx3cfkSYKB6qIujQj/Ne68dW9WkyTZhAMS50Mtllu7DfJ+8ENVhjb7zRfAVBYB2TbbBR4S1OLdKKI/+HWkgKQz2myYWWLZYLyT8cvIVhE5DDbiDY6P10h2arXTukVECS3FGJWt9r+f2+D3nAp/N4gdA2ySHgqma0heu0fAp+M9MXIlpfusM5dqfoJKBkeP4LM+JcIZJcliaOzfyNcoASPcEXbFTjOUIIUX3WkQfyQ2eJRZbBsrW4DMz2/pahTVRZbq4pTsL7SqkpL60FvoSa1NVc1MFRK9mF888teQ+iq6XBhRyECrhOHYfKnvSSeD/c1QMXw9zFHMM4iQ4T9wPEkDJNFeiWvX42LIiarXFx2GuQ6ePYN8d6bNcqSQbLLSFRfMfgo75Ujzkul3LNL1qujduWSTgPJrdoGyPP+9nongDjhga8adrZZqGCZdL8NSSgNXHdf1HIW0qQ5lpjEqVSMdM19vcNaHu88+tQep+mpxeBok1Yat9AD2sVGg8HxKKDWunYY6Ul9CgrgIpTUzhe+Y4Pc29ystnyqQN3jU2VOIgQYSnIFmjPj2a6FP4lCy7CNaXas2YRgPM56w+Fm24F7EE3c7CSMLs6dfg7gIyiLUt+Lok3ctOE1YrZdwytLEg3KN2E+UGqgN0dAm519Nd8fvozSzO3mXTyy3yCagYfHGarQon99tYFPAfVpjv9jmRsQRZlTA8WwaHTUbnjNgDA2K7ZBaTDjmmcxl73dqkc1yJhJbAQ8Q1/xCBfJPud9drc7Mr9OJXFsHBiqFUAi7VdKT3C+EHF4LgUdF3BkGUGqQ3cInn/llN1EuW3OA2qWfGeu8iVDiJjEe/ckeXUJgoIWnOcWUo+p6h3OntuH/DIObJxSj6gYrgrUbThNuR1Nm7z839/8kPnCLUR9/u+8dQYtfgQ15z9pRKRlhGgajat73GKLb3cn//onQ95GQ6T0pqeTDOQ/A28vbfhtBRhGt8DnOXAHgtjk08IqPu+csMpu/3BBQDjs5vuKJQlPBcZNZEmLJpCbAPvsPa2OyEWXufrWnaeyBlLAypPmcHLbm7OnTlFPN4e+rnjb61jLG358uH/fSpp2731MyA7EctZqnob3ofkYnOPRGjId7ZrBfPR/xgVSm8RTvPcRI+zq4AuRz1KaCh+MG1fpYO4Wj4rhjvALv+j9rYelqGiOCitDemNWfSITAnN5HHfKJrXgf0g9ngwZxGhKQ5R/IfmTnsTUscvRruMvRU5cJpogmtSWQNlNBfPbDQHSOI47BX30RAKrDfwkJRjZGU+Wp813a/qsckO3uigCusoQjbX17txSFEnf4Sp1YJF/gXFQz4Y1gwBRbR2E7f5v2F1IX97dYyIAU9T3qIQFS/X/WQnsrouo1WeUzyPZInSMCRQFHFXwJXquGC4tvyseF0pw4fHMRzYTk12fgPIQJ9HlB2fDOZvPuFILxrQ4v76v2U233U2RgHaOqHBrtNWkAeuxdeZOBgNitk6lpfCOAIMZvJL2Mpm/ApgdUjPzlFUxLKZE3BBB4MX9bbPv2n5gpg7uyYv+HjnxQ5LDRPcQsinfpw0pjtibH6xHGRjktz7T1gbf0KbVqVBv0ddG44GQgfysjRfoWMvYjWLnu9W2tk1Q+cVOje4Pk15HkHpAvwX/MHsBdb1BJKSg2m6JOfj+278HYeLWGysrpLstoL6FpQ6AW7Uor0uIjJUpN9TF9NTs2S2+bR6eo/9GyHthyChZRfnUKk/pM1z/JrVcSwwHizScEtvHSUaDLfem6ppPcIET7c0g+dp2LYjvEKKCY03rXgi/R3kOACrpy8bxZT8r8gZZbnqhOT3nIUGpMmVFSsdB66DIHW8a2XwB0EBZnv0tzKt6OjvWNHszS64xo49VqSiEXNJSUP/eq81V8bWZagkb8et637rsf50H6b+HmtLGDMAL3QKtmTnuPcPcTFBRJM6HWciG2u3H/lNoBpNoN1KOSumIajW/1R7QQgetmwEJiAd4MipF6qW1j6NaN31rhkpoFwkc7YYqz+M3T7vvHp3fremu4xhY9PVJzMQHB6eWhnXnX0+/PoiSS1CwtnIycyAOnZRUPym50BNR7wTtgmg2qRxYW0moEp8lARdZFPTwdxgkfclkxxzb3PreZ07cVp1P0/4yPtxmdG6uGJrA5lX8R8+Q5Q0Hj1imG7siQzupsj4BLnb6LGeTerI+GJCMhCkwPtU8XVoa1M3kRNiI8WONyUBAikBlyCigVsbLPoqC7h5yBA0yfBJiILaqUxb/eH+meJmE7SK2Y8obugbJC95P3UM6D5zNb6y1kmnHPEm1KE2k1TWrYHjB+7pELyBWkTq3H+VwDDaf9u31jGgbVdTm+eP5sA+4Yj7yWWcsJ5Mop0rjfa/q/sL8j2Fbc5NyJzZPCIaUBJTjzqnYncP0VTLEykh5fN4895BjZMOfQNAYbiI5kY26KpNAw5938DReQcSCN8OEMJgN1K8vXItCNHAF7P1GQUzxh66m2H8UcH8Ip4vIlgxceJPwctQbeGCKsoEupCkEolJEfufjWk/fqBXzC1Anwd45Gi2T0yErmaL3ge1CPI7XkrsDwgSBcEwClTJKiwBdh42riC84y5w/wpjAew6FI/a1wm+cuT/BkaE2dwooJDDtepyacj+JfvYkL/EOzuLaIFZvCssCAULh3T+1UrqNrMD6KC1R582ULKHFbp+HLqq3+UcPhYijXBWAZjme0pjlHK9IPoReQL5IkckHl0/6Gh5fkNtIaF1Y/Ui/XgpgpPnZE2IpTZ2rmF/+05RAU3zvsXuelwE8Su8dnGydGX/jvqaF2vyEddJFTShSpIaua9qSRVnJC"}</script>
+<script>
+// The setup page's code. Nothing here touches the page until openPage is called, so build.js can load
+// the same functions to lock the text and to check that the lock opens.
+
+// The key that locks and opens the text, made from the password. Guessing is slow on purpose: every
+// guess costs "iterations" rounds of work.
+async function keyFor(password, salt, iterations, use) {
+  const typed = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const how = { name: "PBKDF2", hash: "SHA-256", salt, iterations };
+  return crypto.subtle.deriveKey(how, typed, { name: "AES-GCM", length: 256 }, false, [use]);
+}
+
+// locked: { iterations, salt, iv, data } as build.js wrote it. Fails when the password is wrong.
+async function unlock(locked, password) {
+  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const key = await keyFor(password, bytes(locked.salt), locked.iterations, "decrypt");
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(locked.iv) }, key, bytes(locked.data)));
+}
+
+// client_setup.txt as a page. Empty lines separate its parts; a part that starts with "# " is a heading, one that starts with "1. " becomes a
+// numbered step, one whose lines start with "- " a list; a line "[Words] address" becomes a button with those words that opens the
+// address, and a `key` in backticks is drawn as a key.
+function render(text) {
+  const safe = (s) => s.replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";").replace(/`([^`]+)`/g, "<kbd>$1</kbd>");
+  const parts = text.replace(/\r/g, "").trim().split(/\n\s*\n/);
+  return parts.map((part) => {
+    const lines = part.split("\n").map((line) => line.trim());
+    if (lines[0].startsWith("# ")) return "<h2>" + safe(lines.join(" ").slice(2)) + "</h2>";
+    if (lines[0].startsWith("- ")) {
+      // a line without "- " carries on the item above it
+      const items = [];
+      for (const line of lines) line.startsWith("- ") ? items.push(line.slice(2)) : (items[items.length - 1] += " " + line);
+      return "<ul>" + items.map((item) => "<li>" + safe(item) + "</li>").join("") + "</ul>";
+    }
+    const step = /^(\d+)\.\s+/.exec(lines[0]);
+    if (step) lines[0] = lines[0].slice(step[0].length);
+    const words = lines.map((line) => {
+      const button = /^\[(.+)\]\s+(\S+)$/.exec(line);
+      if (!button) return safe(line);
+      // A download leaves the page as it is; any other address opens beside it, so the page stays open
+      const beside = /\.zip$/.test(button[2]) ? "" : ' target="_blank" rel="noopener"';
+      return '<a class="button" href="' + safe(button[2]) + '"' + beside + ">" + safe(button[1]) + "</a>";
+    });
+    return (step ? '<p class="step" data-number="' + step[1] + '">' : "<p>") + words.join(" ") + "</p>";
+  }).join("\n");
+}
+
+async function openPage(event) {
+  event.preventDefault();
+  const at = (id) => document.getElementById(id);
+  at("said").textContent = "Opening...";
+  try {
+    at("content").innerHTML = render(await unlock(JSON.parse(at("locked").textContent), at("password").value));
+  } catch (e) {
+    at("said").textContent = "That is not the password.";
+    return;
+  }
+  at("gate").hidden = true;
+  at("content").hidden = false;
+}
+
+</script>
+</body>
+</html>
